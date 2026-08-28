@@ -17,4 +17,15 @@ class Servicio(models.Model):
     def __str__(self):
         return self.nombre
     
-    
+class Cita(models.Model):
+    cliente = models.ForeignKey(
+        Cliente, on_delete=models.PROTECT,
+        related_name="Citas")
+    servicio = models.ForeignKey(
+        Servicio, on_delete=models.PROTECT,
+        related_name="Citas")
+    fecha = models.DateTimeField(auto_now_add=True)
+    Estado_CHOICES = [
+        ('pendiente','Pendiente')
+    ]
+    estado = models.CharField(max_length=20)
